@@ -1638,22 +1638,22 @@ int tp_compare_ic(void)
 	return 0;
 }
 /*L19A code for HQ-235102 by lizongrui at 2022/12/12 start*/
-static u8 nvt_panel_vendor_read(void)
+static __maybe_unused u8 nvt_panel_vendor_read(void)
 {
 	return ts->lockdowninfo[0];
 }
 
-static u8 nvt_panel_display_read(void)
+static __maybe_unused u8 nvt_panel_display_read(void)
 {
 	return ts->lockdowninfo[1];
 }
 
-static u8 nvt_panel_color_read(void)
+static __maybe_unused u8 nvt_panel_color_read(void)
 {
 	return ts->lockdowninfo[2];
 }
 
-static char nvt_touch_vendor_read(void)
+static __maybe_unused char nvt_touch_vendor_read(void)
 {
 	return '4';
 }
