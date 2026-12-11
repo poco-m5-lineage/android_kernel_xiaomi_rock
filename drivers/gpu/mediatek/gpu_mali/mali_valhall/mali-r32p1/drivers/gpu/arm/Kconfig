@@ -19,5 +19,5 @@
 #
 
 menu "ARM GPU Configuration"
-source "drivers/gpu/arm/midgard/Kconfig"
+source "drivers/gpu/mediatek/gpu_mali/mali_valhall/mali-r32p1/drivers/gpu/arm/midgard/Kconfig"
 endmenu
