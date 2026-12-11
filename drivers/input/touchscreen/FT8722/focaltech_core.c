@@ -2337,20 +2337,20 @@ static int fts_reset_mode(int mode)
 }
 #endif
 /*L19A code for HQ-235102 by lizongrui at 2022/12/12 start*/
-static u8 fts_panel_vendor_read(void)
+static __maybe_unused u8 fts_panel_vendor_read(void)
 {
 	return fts_data->fts_lockdowninfo[0];
 }
 
-static u8 fts_panel_display_read(void)
+static __maybe_unused u8 fts_panel_display_read(void)
 {
 	return fts_data->fts_lockdowninfo[1];
 }
-static u8 fts_panel_color_read(void)
+static __maybe_unused u8 fts_panel_color_read(void)
 {
 	return fts_data->fts_lockdowninfo[2];
 }
-static char fts_touch_vendor_read(void)
+static __maybe_unused char fts_touch_vendor_read(void)
 {
 	return '3';
 }
