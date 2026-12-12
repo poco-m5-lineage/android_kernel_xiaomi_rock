@@ -93,7 +93,14 @@ struct user_pt_regs {
 };
 
 struct user_fpsimd_state {
+#ifdef __aarch64__
 	__uint128_t	vregs[32];
+#else
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) vregs[32];
+#endif
 	__u32		fpsr;
 	__u32		fpcr;
 	__u32		__reserved[2];
@@ -255,14 +262,40 @@ struct user_pac_mask {
 /* pointer authentication keys (NT_ARM_PACA_KEYS, NT_ARM_PACG_KEYS) */
 
 struct user_pac_address_keys {
+#ifdef __aarch64__
 	__uint128_t	apiakey;
 	__uint128_t	apibkey;
 	__uint128_t	apdakey;
 	__uint128_t	apdbkey;
+#else
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) apiakey;
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) apibkey;
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) apdakey;
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) apdbkey;
+#endif
 };
 
 struct user_pac_generic_keys {
+#ifdef __aarch64__
 	__uint128_t	apgakey;
+#else
+	struct {
+		__u64 lo;
+		__u64 hi;
+	} __attribute__((aligned(16))) apgakey;
+#endif
 };
 
 #endif /* __ASSEMBLY__ */
